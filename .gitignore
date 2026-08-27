@@ -1,0 +1,56 @@
+# ===== Python =====
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ===== Node / Frontend =====
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ===== Environment / Secrets =====
+.env
+.env.local
+*.pem
+*.key
+
+# ===== ML Model Weights (large / regenerable) =====
+backend/ml/weights/*.pt
+backend/ml/weights/*.onnx
+!backend/ml/weights/.gitkeep
+# NOTE: tyre_degradation_xgb.json is small (~5MB) and regenerable via
+# scripts/train_tyre_model.py — excluded to keep repo lean:
+backend/ml/weights/*.json
+
+# ===== Data (large / regenerable) =====
+data/f1_cache/
+data/synthetic_fleet/*.csv
+data/**/*.ff1pkl
+data/**/*.sqlite
+
+# ===== Generated visualization artifacts (large HTML) =====
+docs/images/*.html
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Local-only tracking (not for git) =====
+PROGRESS.md
+LOCAL_NOTES.md
